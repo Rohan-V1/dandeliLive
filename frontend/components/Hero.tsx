@@ -14,7 +14,7 @@ const classNames = (...names: string[]) => names.map((name) => styles[name]).joi
 function Wordmark() {
   return (
     <a className={classNames("wordmark")} href="#hero" aria-label="Dandeli Live home">
-      <span className={classNames("wordmark__name")}>dandeli<span>live</span></span>
+      <span className={classNames("wordmark__name")}>Dandeli <span>Live</span></span>
       <span className={classNames("wordmark__place")}>KARNATAKA · INDIA</span>
     </a>
   );
