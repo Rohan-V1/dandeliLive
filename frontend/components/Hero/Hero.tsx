@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./Hero.module.css";
 
 const stories = [
@@ -10,15 +10,6 @@ const stories = [
 ];
 
 const classNames = (...names: string[]) => names.map((name) => styles[name]).join(" ");
-
-function Wordmark() {
-  return (
-    <a className={classNames("wordmark")} href="#hero" aria-label="Dandeli Live home">
-      <span className={classNames("wordmark__name")}>Dandeli <span>Live</span></span>
-      <span className={classNames("wordmark__place")}>KARNATAKA · INDIA</span>
-    </a>
-  );
-}
 
 function AnimatedLine({ text, delay, secondLine = false }: { text: string; delay: number; secondLine?: boolean }) {
   const lineDelay = secondLine ? 1.45 : 0.35;
@@ -39,33 +30,10 @@ function AnimatedLine({ text, delay, secondLine = false }: { text: string; delay
 }
 
 export default function Hero() {
-  const [scrolled, setScrolled] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
   const videoCutRequested = useRef(false);
 
-  useEffect(() => {
-    const updateNavbar = () => setScrolled(window.scrollY > 48);
-    updateNavbar();
-    window.addEventListener("scroll", updateNavbar, { passive: true });
-    return () => window.removeEventListener("scroll", updateNavbar);
-  }, []);
-
   return (
-    <div className={classNames("landing")}>
-      <header className={classNames("site-header", ...(scrolled ? ["site-header--scrolled"] : []))}>
-        <button className={classNames("menu-button")} type="button" aria-label="Menu">
-          <span className={classNames("menu-button__lines")} aria-hidden="true"><i /><i /></span>
-          <span>MENU</span>
-        </button>
-
-        <Wordmark />
-
-        <nav className={classNames("header-links")} aria-label="Main navigation">
-          <a href="#hero">EXPERIENCES</a>
-          <a className={classNames("header-links__cta")} href="#hero">PLAN YOUR STAY <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
-
       <section className={classNames("hero")} id="hero" aria-label="Discover Dandeli">
         <div className={classNames("hero__stage")}>
           <video
@@ -115,12 +83,10 @@ export default function Hero() {
 
           <div className={classNames("hero__bottom")}>
             <span className={classNames("hero__coordinates")}>15°15&apos; N&nbsp; 74°37&apos; E</span>
-           
             <span className={classNames("hero__edition")}>THE WESTERN GHATS</span>
           </div>
         </div>
         <div className={classNames("hero__end")} id="hero-end" aria-hidden="true" />
       </section>
-    </div>
   );
 }

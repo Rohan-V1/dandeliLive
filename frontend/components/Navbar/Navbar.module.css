@@ -1,0 +1,41 @@
+.header {
+  align-items: center;
+  color: var(--white);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: 106px;
+  left: 0;
+  padding: 0 clamp(24px, 4.2vw, 82px);
+  position: fixed;
+  right: 0;
+  top: 0;
+  transition: background-color 500ms ease, color 500ms ease, height 500ms ease, box-shadow 500ms ease;
+  z-index: 10;
+}
+.scrolled { background: var(--paper); box-shadow: 0 1px 0 rgb(35 59 49 / 8%); color: var(--forest); height: 76px; }
+.menuButton { align-items: center; background: none; border: 0; color: inherit; cursor: pointer; display: inline-flex; font-size: 11px; font-weight: 700; gap: 12px; justify-self: start; letter-spacing: .08em; padding: 8px 0; }
+.menuLines { display: grid; gap: 5px; width: 28px; }
+.menuLines i { background: currentColor; display: block; height: 1px; transition: width 250ms ease; width: 27px; }
+.menuLines i:last-child { width: 18px; }
+.menuButton:hover .menuLines i:last-child { width: 27px; }
+.wordmark { align-items: center; color: inherit; display: flex; flex-direction: column; justify-self: center; transition: transform 500ms ease; }
+.wordmarkName { font-family: Georgia, "Times New Roman", serif; font-size: clamp(25px, 2vw, 34px); letter-spacing: -.07em; line-height: .9; }
+.wordmarkName span { font-style: italic; font-weight: 400; letter-spacing: -.08em; }
+.wordmarkPlace { font-size: 8px; font-weight: 700; letter-spacing: .25em; margin-top: 8px; }
+.links { align-items: center; display: flex; gap: clamp(20px, 3vw, 54px); justify-self: end; }
+.links a { font-size: 11px; font-weight: 700; letter-spacing: .07em; white-space: nowrap; }
+.inquireLink span { display: inline-block; font-size: 15px; margin-left: 5px; transition: transform 200ms ease; }
+.inquireLink:hover span { transform: translate(2px, -2px); }
+
+@media (max-width: 700px) {
+  .header { grid-template-columns: 1fr auto; height: 82px; padding-inline: 22px; }
+  .scrolled { height: 68px; }
+  .wordmark { grid-column: 2; grid-row: 1; }
+  .wordmarkName { font-size: 26px; }
+  .wordmarkPlace { font-size: 6px; margin-top: 6px; }
+  .links { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .wordmark, .menuLines i, .inquireLink span { transition: none; }
+}

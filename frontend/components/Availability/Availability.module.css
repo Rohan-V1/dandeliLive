@@ -1,0 +1,48 @@
+.availability {
+  align-items: center;
+  background: #20372e;
+  display: grid;
+  gap: clamp(48px, 9vw, 140px);
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 455px);
+  justify-content: center;
+  min-height: 100svh;
+  padding: 110px max(7vw, 28px);
+  scroll-margin-top: 76px;
+}
+.intro { justify-self: end; max-width: 490px; }
+.eyebrow { color: #c8b78d; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 24px; }
+.intro h2 {
+  color: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 400;
+  letter-spacing: -.065em;
+  line-height: .92;
+  margin: 0;
+}
+.intro > p:last-child { color: rgb(245 241 229 / 72%); font-size: 16px; line-height: 1.8; margin: 27px 0 0; max-width: 350px; }
+.bookingCard { background: #f8f7f0; border: 1px solid rgb(255 255 255 / 50%); border-radius: 8px; box-shadow: 0 22px 60px rgb(0 0 0 / 18%); overflow: hidden; width: 100%; }
+.bookingCard > h2 { background: #365442; color: #f8f7f0; font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 400; letter-spacing: -.02em; margin: 0; padding: 20px 16px; text-align: center; }
+.formFields { display: grid; gap: 10px; padding: 26px 40px 38px; }
+.formFields label { color: #34443a; font-size: 14px; margin: 6px 0 -4px; }
+.visuallyHidden { clip: rect(0, 0, 0, 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.formFields input { background: #fffefa; border: 1px solid #d9ded6; border-radius: 3px; color: #28362d; font: inherit; font-size: 14px; height: 48px; min-width: 0; padding: 0 12px; width: 100%; }
+.formFields input::placeholder { color: #8b938b; opacity: 1; }
+.formFields input:focus { border-color: #54735c; outline: 2px solid rgb(35 59 49 / 12%); outline-offset: 1px; }
+.formFields input[name="name"], .formFields input[name="city"] { border-color: transparent; border-bottom-color: #d9ded6; }
+.inquiryButton { background: #365442; border: 0; border-radius: 5px; color: #fff; cursor: pointer; font-size: 14px; font-weight: 700; height: 49px; margin-top: 8px; transition: background-color 180ms ease; }
+.inquiryButton:hover { background: #263f31; }
+.inquiryButton:focus-visible { outline: 3px solid #bcaa7d; outline-offset: 4px; }
+
+@media (max-width: 800px) {
+  .availability { gap: 38px; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 90px 24px; }
+  .intro { justify-self: center; max-width: 455px; text-align: center; }
+  .intro > p:last-child { margin-inline: auto; }
+}
+
+@media (max-width: 520px) {
+  .availability { padding: 76px 16px; }
+  .intro h2 { font-size: 54px; }
+  .bookingCard > h2 { font-size: 18px; padding: 17px 12px; }
+  .formFields { gap: 9px; padding: 20px 24px 28px; }
+}

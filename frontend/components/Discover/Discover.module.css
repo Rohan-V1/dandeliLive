@@ -1,0 +1,93 @@
+.discover {
+  align-items: center;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 88svh;
+  padding: 120px 24px 100px;
+  position: relative;
+  text-align: center;
+}
+
+/* NEW: welcome line */
+.welcome {
+  align-items: center;
+  color: var(--forest);
+  display: flex;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(58px, 1.8vw, 24px);
+  font-style: italic;
+  gap: 16px;
+  letter-spacing: .01em;
+  margin: 0 0 18px;
+}
+.welcomeLine {
+  background: #95764b;
+  display: block;
+  height: 1px;
+  opacity: .6;
+  width: clamp(28px, 5vw, 56px);
+}
+
+.eyebrow { color: #95764b; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 25px; }
+
+/* CHANGED: smaller heading (was clamp(54px, 7vw, 100px)) */
+.discover h2 {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0;
+}
+.discover h2 em { font-weight: 400; }
+
+.description { color: #58645b; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.85; margin: 32px auto 0; max-width: 790px; }
+
+.planButton {
+  align-items: center;
+  background: var(--forest);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgb(35 59 49 / 16%);
+  color: var(--paper);
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 800;
+  gap: 20px;
+  letter-spacing: .13em;
+  margin-top: 38px;
+  padding: 9px 10px 9px 24px;
+  transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+.planButton:hover { background: #315744; box-shadow: 0 14px 32px rgb(35 59 49 / 23%); transform: translateY(-2px); }
+.arrow {
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  color: var(--forest);
+  display: inline-flex;
+  font-size: 22px;
+  font-weight: 400;
+  height: 48px;
+  justify-content: center;
+  line-height: 1;
+  transition: background-color 250ms ease, color 250ms ease, transform 250ms ease;
+  width: 48px;
+}
+.planButton:hover .arrow { background: #fff; transform: translateX(4px); }
+
+@media (max-width: 520px) {
+  .discover { min-height: 90svh; padding: 100px 22px 80px; }
+  /* CHANGED: smaller mobile heading (was clamp(50px, 13vw, 70px)) */
+  .discover h2 { font-size: clamp(38px, 10.5vw, 52px); }
+  .welcome { font-size: 17px; gap: 12px; margin-bottom: 14px; }
+  .welcomeLine { width: 24px; }
+  .description { font-size: 15px; line-height: 1.75; margin-top: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow, .planButton { transition: none; }
+}
