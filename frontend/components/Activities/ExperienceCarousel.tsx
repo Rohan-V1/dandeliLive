@@ -25,13 +25,13 @@ const experiences: Experience[] = [
   { title: "Camping & Bonfire", description: "Enjoy outdoor stays, music and bonfire evenings." },
 ];
 
-const AUTOPLAY_MS = 3500;
-const pad = (n: number) => String(n).padStart(2, "0");
+const AUTOPLAY_MS = 2500;
+// The list is rendered twice so the carousel can loop endlessly: once it has
+// slid into the second copy, it jumps back by one full copy without a visible change.
+const loopedExperiences = [...experiences, ...experiences];
 
 export default function ExperienceCarousel() {
   const trackRef = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
 
   // Distance between the left edges of two neighbouring cards.
@@ -42,67 +42,40 @@ export default function ExperienceCarousel() {
     return (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
   };
 
-  const scrollToIndex = useCallback((index: number) => {
+  const next = useCallback(() => {
     const track = trackRef.current;
-    if (!track) return;
-    const card = track.children[index] as HTMLElement | undefined;
-    const first = track.children[0] as HTMLElement | undefined;
-    if (!card || !first) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: reduce ? "auto" : "smooth" });
+    const distance = step();
+    if (!track || !distance) return;
+
+    let current = Math.round(track.scrollLeft / distance);
+
+    // Inside the second copy: jump back to the identical card in the first copy, instantly.
+    if (current >= experiences.length) {
+      current -= experiences.length;
+      track.scrollTo({ left: current * distance, behavior: "instant" });
+    }
+
+    track.scrollTo({ left: (current + 1) * distance, behavior: "smooth" });
   }, []);
 
-  const go = useCallback((direction: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-    const atStart = track.scrollLeft <= 4;
-    const current = Math.round(track.scrollLeft / (step() || 1));
-
-    if (direction === 1 && atEnd) scrollToIndex(0);
-    else if (direction === -1 && atStart) scrollToIndex(experiences.length - 1);
-    else scrollToIndex(Math.min(experiences.length - 1, Math.max(0, current + direction)));
-  }, [scrollToIndex]);
-
-  // Auto slide, paused while hovered/focused, when the user presses pause,
-  // or when the visitor has asked for reduced motion.
+  // Auto slide, paused while hovered/focused/touched, or when the visitor asked for reduced motion.
   useEffect(() => {
-    if (!playing || hovered) return;
+    if (hovered) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => go(1), AUTOPLAY_MS);
+    const timer = window.setInterval(next, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [playing, hovered, go]);
-
-  const onScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    setActive(Math.min(experiences.length - 1, Math.round(track.scrollLeft / (step() || 1))));
-  };
+  }, [hovered, next]);
 
   return (
     <section className={styles.carousel} id="experiences" aria-labelledby="experiences-title">
       <div className={styles.header}>
-        <div>
-          <p className={styles.eyebrow}>THINGS TO DO IN DANDELI</p>
-          <h2 id="experiences-title">Choose your<br /><em>adventure.</em></h2>
-        </div>
-
-        <div className={styles.controls}>
-          <span className={styles.counter} aria-hidden="true">
-            {pad(active + 1)} <span>/ {pad(experiences.length)}</span>
-          </span>
-          <button type="button" className={styles.control} onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>
-            {playing ? "❚❚" : "▶"}
-          </button>
-          <button type="button" className={styles.control} onClick={() => go(-1)} aria-label="Previous experience">←</button>
-          <button type="button" className={styles.control} onClick={() => go(1)} aria-label="Next experience">→</button>
-        </div>
+        <p className={styles.eyebrow}>THINGS TO DO IN DANDELI</p>
+        <h2 id="experiences-title">Choose your<br /><em>adventure.</em></h2>
       </div>
 
       <ul
         className={styles.track}
         ref={trackRef}
-        onScroll={onScroll}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
@@ -111,12 +84,11 @@ export default function ExperienceCarousel() {
         onTouchEnd={() => setHovered(false)}
         aria-label="Dandeli experiences"
       >
-        {experiences.map((experience, index) => (
+        {loopedExperiences.map((experience, index) => (
           <li
             className={styles.slide}
-            key={experience.title}
-            aria-roledescription="slide"
-            aria-label={`${index + 1} of ${experiences.length}: ${experience.title}`}
+            key={`${experience.title}-${index}`}
+            aria-hidden={index >= experiences.length || undefined}
           >
             <article className={styles.card}>
               <div
@@ -126,7 +98,6 @@ export default function ExperienceCarousel() {
               />
               <div className={styles.shade} aria-hidden="true" />
 
-              <span className={styles.number}>{pad(index + 1)}</span>
               {experience.badge && <span className={styles.badge}>{experience.badge}</span>}
 
               <div className={styles.text}>
