@@ -13,6 +13,10 @@
 # testing
 /coverage
 
+# local component sandbox (not committed)
+/test/
+/app/test/
+
 # next.js
 /.next/
 /out/
