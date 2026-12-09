@@ -1,0 +1,125 @@
+.carousel {
+  background: var(--paper);
+  padding: 30px 0 110px; /* sits right under the Activities carousel */
+}
+
+/* Header: eyebrow + serif heading */
+.header {
+  margin: 0 auto 44px;
+  max-width: 1280px;
+  padding: 0 40px;
+}
+
+.eyebrow { color: #95764b; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 22px; }
+
+.header h2 {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0;
+}
+.header h2 em { font-weight: 400; }
+
+/* Track: horizontal scroll-snap list */
+.track {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 max(40px, calc((100vw - 1280px) / 2 + 40px)) 8px;
+  position: relative;
+  scroll-padding: 0 max(40px, calc((100vw - 1280px) / 2 + 40px));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+
+.slide {
+  flex: 0 0 clamp(260px, 26vw, 340px);
+  scroll-snap-align: start;
+}
+
+/* Card: empty image area with text laid over it */
+.card {
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgb(35 59 49 / 14%);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 260ms ease, transform 260ms ease;
+}
+.card:hover { box-shadow: 0 16px 36px rgb(35 59 49 / 24%); transform: translateY(-4px); }
+
+/* Image placeholder — stays empty until an image is set */
+.image {
+  background-color: #2f4a3e;
+  background-image: linear-gradient(160deg, #3c5a4b 0%, #233b31 100%);
+  background-position: center;
+  background-size: cover;
+  inset: 0;
+  position: absolute;
+  transition: transform 600ms ease;
+}
+.card:hover .image { transform: scale(1.04); }
+
+.shade {
+  background: linear-gradient(180deg, rgb(17 30 24 / 0%) 30%, rgb(17 30 24 / 45%) 60%, rgb(17 30 24 / 85%) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.badge {
+  background: var(--paper);
+  border-radius: 999px;
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  padding: 7px 12px;
+  position: absolute;
+  right: 18px;
+  text-transform: uppercase;
+  top: 16px;
+}
+
+/* Bold, heavy white text on the image */
+.text {
+  bottom: 0;
+  color: #fff;
+  left: 0;
+  padding: 0 22px 24px;
+  position: absolute;
+  right: 0;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+}
+.text h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-transform: uppercase;
+}
+.text p {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+
+@media (max-width: 720px) {
+  .carousel { padding: 20px 0 80px; }
+  .header { padding: 0 22px; }
+  .track { gap: 14px; padding: 0 22px 8px; scroll-padding: 0 22px; }
+  .slide { flex-basis: 78vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .image { transition: none; }
+}

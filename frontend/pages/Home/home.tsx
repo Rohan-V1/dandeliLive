@@ -1,8 +1,10 @@
 import Availability from "../../components/Availability/Availability";
 import Discover from "../../components/Discover/Discover";
+import Footer from "../../components/Footer/Footer";
 import Hero from "../../components/Hero/Hero";
 import Navbar from "../../components/Navbar/Navbar";
 import Activities from "../../components/Activities/ExperienceCarousel";
+import NearbyPlaces from "../../components/NearbyPlaces/NearbyPlaces";
 import styles from "./home.module.css";
 
 export default function Home() {
@@ -13,8 +15,10 @@ export default function Home() {
         <Hero />
         <Discover />
         <Activities/>
+        <NearbyPlaces />
         <Availability />
       </main>
+      <Footer />
     </div>
   );
 }
