@@ -68,7 +68,7 @@
 .card:hover .image { transform: scale(1.04); }
 
 .shade {
-  background: linear-gradient(180deg, rgb(17 30 24 / 0%) 35%, rgb(17 30 24 / 70%) 100%);
+  background: linear-gradient(180deg, rgb(17 30 24 / 0%) 30%, rgb(17 30 24 / 45%) 60%, rgb(17 30 24 / 85%) 100%);
   inset: 0;
   position: absolute;
 }

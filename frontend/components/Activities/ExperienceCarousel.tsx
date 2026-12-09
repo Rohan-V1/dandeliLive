@@ -7,22 +7,22 @@ type Experience = {
   title: string;
   description: string;
   badge?: string;
-  image?: string; // leave empty for now; set a path like "/assets/experiences/rafting.jpg" later
+  image?: string; // path under /public; photo sources are listed in public/assets/experiences/CREDITS.md
 };
 
 const experiences: Experience[] = [
-  { title: "White Water River Rafting", description: "Experience thrilling rapids on the Kali River with trained guides.", badge: "Most popular" },
-  { title: "Kayaking", description: "Paddle through the calm stretches of the beautiful Kali River." },
-  { title: "Jungle Safari", description: "Explore the forests of Dandeli Wildlife Sanctuary and spot wildlife." },
-  { title: "Coracle Boat Ride", description: "Enjoy a traditional round-boat ride on the river." },
-  { title: "Ziplining", description: "Fly across scenic river and forest surroundings." },
-  { title: "River Boating", description: "Enjoy a relaxing boat ride surrounded by greenery." },
-  { title: "Water Zorbing", description: "Walk, roll and bounce inside a giant inflatable ball on water." },
-  { title: "Jungle Trekking", description: "Explore forest trails and beautiful natural landscapes." },
-  { title: "Natural Jacuzzi Bath", description: "Experience refreshing natural water pools and currents." },
-  { title: "Bird Watching", description: "Discover hornbills and other beautiful bird species." },
-  { title: "Rappelling", description: "Descend rocky surfaces using ropes and safety equipment." },
-  { title: "Camping & Bonfire", description: "Enjoy outdoor stays, music and bonfire evenings." },
+  { title: "White Water River Rafting", description: "Experience thrilling rapids on the Kali River with trained guides.", badge: "Most popular", image: "/assets/experiences/rafting.jpg" },
+  { title: "Kayaking", description: "Paddle through the calm stretches of the beautiful Kali River.", image: "/assets/experiences/kayaking.jpg" },
+  { title: "Jungle Safari", description: "Explore the forests of Dandeli Wildlife Sanctuary and spot wildlife.", image: "/assets/experiences/jungle-safari.jpg" },
+  { title: "Coracle Boat Ride", description: "Enjoy a traditional round-boat ride on the river.", image: "/assets/experiences/coracle.jpg" },
+  { title: "Ziplining", description: "Fly across scenic river and forest surroundings.", image: "/assets/experiences/ziplining.jpg" },
+  { title: "River Boating", description: "Enjoy a relaxing boat ride surrounded by greenery.", image: "/assets/experiences/river-boating.jpg" },
+  { title: "Water Zorbing", description: "Walk, roll and bounce inside a giant inflatable ball on water.", image: "/assets/experiences/water-zorbing.jpg" },
+  { title: "Jungle Trekking", description: "Explore forest trails and beautiful natural landscapes.", image: "/assets/experiences/jungle-trekking.jpg" },
+  { title: "Natural Jacuzzi Bath", description: "Experience refreshing natural water pools and currents.", image: "/assets/experiences/natural-jacuzzi.jpg" },
+  { title: "Bird Watching", description: "Discover hornbills and other beautiful bird species.", image: "/assets/experiences/bird-watching.jpg" },
+  { title: "Rappelling", description: "Descend rocky surfaces using ropes and safety equipment.", image: "/assets/experiences/rappelling.jpg" },
+  { title: "Camping & Bonfire", description: "Enjoy outdoor stays, music and bonfire evenings.", image: "/assets/experiences/camping-bonfire.jpg" },
 ];
 
 const AUTOPLAY_MS = 2500;
