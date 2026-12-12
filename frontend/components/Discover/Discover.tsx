@@ -1,8 +1,100 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./Discover.module.css";
 
 export default function Discover() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const layers = [
+      [`.${styles.welcome}`, 0.75],
+      [`.${styles.eyebrow}`, 0.5],
+      ["h2", 0.3],
+      [`.${styles.description}`, 0.18],
+      [`.${styles.planButton}`, 0.1],
+    ] as const;
+    const parallaxLayers = layers.flatMap(([selector, depth]) => {
+      const element = section.querySelector<HTMLElement>(selector);
+      return element ? [{ element, depth }] : [];
+    });
+    const revealItems = parallaxLayers.map(({ element }) => element);
+    revealItems.forEach((element) => element.classList.add(styles.revealItem));
+    let revealTimers: ReturnType<typeof setTimeout>[] = [];
+
+    let frame = 0;
+    let currentMovement = 0;
+    let targetMovement = 0;
+    const animateParallax = () => {
+      currentMovement += (targetMovement - currentMovement) * 0.07;
+      if (Math.abs(targetMovement - currentMovement) < 0.12) {
+        currentMovement = targetMovement;
+      }
+
+      parallaxLayers.forEach(({ element, depth }) => {
+        element.style.setProperty("--parallax-y", `${currentMovement * depth}px`);
+      });
+
+      if (currentMovement !== targetMovement) {
+        frame = requestAnimationFrame(animateParallax);
+      } else {
+        frame = 0;
+      }
+    };
+
+    const updateParallax = () => {
+      const bounds = section.getBoundingClientRect();
+      const distanceFromCenter = (bounds.top + bounds.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      targetMovement = Math.max(-1, Math.min(1, distanceFromCenter)) * -24;
+      if (!frame) frame = requestAnimationFrame(animateParallax);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        revealTimers.forEach(clearTimeout);
+        revealTimers = [];
+
+        if (!entry.isIntersecting) {
+          revealItems.forEach((element) => element.classList.remove(styles.revealItemVisible));
+          return;
+        }
+
+        revealItems.forEach((element, index) => {
+          const timer = setTimeout(() => {
+            element.classList.add(styles.revealItemVisible);
+          }, index * 420);
+          revealTimers.push(timer);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -18% 0px" },
+    );
+
+    observer.observe(section);
+    updateParallax();
+    window.addEventListener("scroll", updateParallax, { passive: true });
+    window.addEventListener("resize", updateParallax);
+    return () => {
+      observer.disconnect();
+      revealTimers.forEach(clearTimeout);
+      revealItems.forEach((element) => {
+        element.classList.remove(styles.revealItem, styles.revealItemVisible);
+      });
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateParallax);
+      window.removeEventListener("resize", updateParallax);
+    };
+  }, []);
+
   return (
-    <section className={styles.discover} id="discover" aria-labelledby="discover-title">
+    <section ref={sectionRef} className={styles.discover} id="discover" aria-labelledby="discover-title">
       <p className={styles.welcome}>
         <span className={styles.welcomeLine} aria-hidden="true" />
         <span>Welcome to Dandeli Live</span>

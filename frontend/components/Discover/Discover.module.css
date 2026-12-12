@@ -10,6 +10,25 @@
   text-align: center;
 }
 
+.welcome,
+.eyebrow,
+.discover h2,
+.description,
+.planButton {
+  translate: 0 var(--parallax-y, 0px);
+  transition: opacity 1200ms ease, transform 1200ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.revealItem {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.revealItemVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* NEW: welcome line */
 .welcome {
   align-items: center;
@@ -89,5 +108,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrow, .planButton { transition: none; }
+  .welcome, .eyebrow, .discover h2, .description, .planButton, .arrow { transition: none; }
+  .welcome, .eyebrow, .discover h2, .description, .planButton { translate: none; }
+  .revealItem { opacity: 1; transform: none; }
 }
