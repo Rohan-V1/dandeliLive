@@ -1,0 +1,133 @@
+/* "Choose your stay": same look as the site's other sections, on a slightly deeper beige */
+.stays {
+  background: #ebe4d2; /* a shade darker than --paper (#f5f1e5) */
+  padding: 100px 0 110px;
+  scroll-margin-top: 76px;
+}
+
+/* Header: eyebrow + serif heading, short intro on the right */
+.header {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 60px;
+  justify-content: space-between;
+  margin: 0 auto 44px;
+  max-width: 1280px;
+  padding: 0 40px;
+}
+.eyebrow { color: #95764b; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 22px; }
+.header h2 {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0;
+}
+.header h2 em { font-weight: 400; }
+.intro { color: rgb(35 59 49 / 75%); font-size: 16px; line-height: 1.75; margin: 0; max-width: 400px; }
+.intro strong { color: var(--forest); }
+
+/* Grid of four photo cards */
+.grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 0 40px;
+}
+
+.card {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgb(35 59 49 / 14%);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 260ms ease, transform 260ms ease;
+}
+.card:focus-visible { outline: 3px solid #95764b; outline-offset: 4px; }
+.card:hover { box-shadow: 0 16px 36px rgb(35 59 49 / 24%); transform: translateY(-4px); }
+
+/* Photo */
+.media {
+  background: linear-gradient(160deg, #3c5a4b 0%, #233b31 100%);
+  inset: 0;
+  position: absolute;
+  transition: transform 600ms ease;
+}
+.card:hover .media { transform: scale(1.04); }
+.media img {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+.shade {
+  background: linear-gradient(180deg, rgb(17 30 24 / 0%) 30%, rgb(17 30 24 / 45%) 60%, rgb(17 30 24 / 85%) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.badge {
+  background: var(--paper);
+  border-radius: 999px;
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  padding: 7px 12px;
+  position: absolute;
+  right: 18px;
+  top: 16px;
+}
+
+/* Bold white text on the photo, like the other carousels */
+.text {
+  bottom: 0;
+  color: #fff;
+  left: 0;
+  padding: 0 22px 24px;
+  position: absolute;
+  right: 0;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+}
+.text h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  margin: 0;
+  text-transform: uppercase;
+}
+.text p { font-size: 14px; font-weight: 700; line-height: 1.5; margin: 8px 0 0; }
+.text .price {
+  border-top: 1px solid rgb(255 255 255 / 30%);
+  font-size: 18px;
+  font-weight: 900;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.price span { font-size: 13px; font-weight: 700; opacity: .85; }
+
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .stays { padding: 76px 0 80px; }
+  .header, .grid { padding: 0 22px; }
+  .grid { gap: 14px; }
+}
+@media (max-width: 520px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { aspect-ratio: 4 / 4.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .media { transition: none; }
+}
