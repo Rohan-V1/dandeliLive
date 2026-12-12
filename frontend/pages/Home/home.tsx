@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import Activities from "../../components/Activities/ExperienceCarousel";
 import NearbyPlaces from "../../components/NearbyPlaces/NearbyPlaces";
 import Stays from "../../components/Stays/Stays";
+import Inclusions from "../../components/Inclusions/Inclusions";
 import styles from "./home.module.css";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <Hero />
         <Discover />
         <Stays />
+        <Inclusions />
         <Activities/>
         <NearbyPlaces />
         <Availability />

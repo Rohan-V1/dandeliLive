@@ -1,0 +1,84 @@
+/* "What's included": same look as the Discover ("Welcome to Dandeli Live") section */
+.inclusions {
+  background: var(--paper);
+  color: var(--forest);
+  padding: 110px 0;
+  scroll-margin-top: 76px;
+}
+.inner { margin: 0 auto; max-width: 1280px; padding: 0 40px; }
+
+.header { margin: 0 auto 56px; max-width: 790px; text-align: center; }
+.eyebrow {
+  align-items: center;
+  color: #95764b;
+  display: flex;
+  font-size: 10px;
+  font-weight: 700;
+  gap: 16px;
+  justify-content: center;
+  letter-spacing: .22em;
+  margin: 0 0 25px;
+}
+.eyebrowLine { background: #95764b; display: block; height: 1px; opacity: .6; width: clamp(28px, 5vw, 56px); }
+.header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0;
+}
+.header h2 em { font-weight: 400; }
+.intro { color: #58645b; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.85; margin: 28px auto 0; max-width: 660px; }
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  background: var(--white);
+  border: 1px solid rgb(35 59 49 / 8%);
+  box-shadow: 0 10px 26px rgb(35 59 49 / 10%);
+  border-radius: 18px;
+  padding: 24px 22px 26px;
+  transition: box-shadow 260ms ease, transform 260ms ease;
+}
+.card:hover { box-shadow: 0 16px 36px rgb(35 59 49 / 20%); transform: translateY(-4px); }
+.number { color: #95764b; display: block; font-size: 11px; font-weight: 700; letter-spacing: .18em; margin-bottom: 18px; }
+.card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+.card p { color: #58645b; font-size: 14px; line-height: 1.6; margin: 0; }
+
+.note {
+  border-top: 1px solid rgb(149 118 75 / 25%);
+  color: #58645b;
+  font-size: 13px;
+  text-align: center;
+  margin: 44px 0 0;
+  padding-top: 22px;
+}
+
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .inclusions { padding: 80px 0; }
+  .inner { padding: 0 22px; }
+  .grid { gap: 12px; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
