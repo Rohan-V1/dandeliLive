@@ -1,0 +1,69 @@
+/* Food section in the "Choose your stay" beige */
+.food { background: #ebe4d2; padding: 110px 0; scroll-margin-top: 76px; }
+.inner {
+  align-items: center;
+  display: grid;
+  gap: clamp(40px, 6vw, 90px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 0 40px;
+}
+.eyebrow { color: #95764b; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 22px; }
+.copy h2 {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0 0 28px;
+}
+.copy h2 em { font-weight: 400; }
+.text { color: #58645b; font-size: 16px; line-height: 1.8; margin: 0 0 14px; max-width: 520px; }
+
+.menus {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 30px 0 0;
+  max-width: 520px;
+  padding: 0;
+}
+.menus li {
+  align-items: center;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgb(35 59 49 / 8%);
+  color: var(--forest);
+  display: flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 10px;
+  padding: 14px 16px;
+}
+.menus li::before { background: #95764b; border-radius: 50%; content: ""; flex: none; height: 6px; width: 6px; }
+
+.photos {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: clamp(380px, 42vw, 560px);
+}
+.photos img { border-radius: 18px; box-shadow: 0 10px 26px rgb(35 59 49 / 14%); height: 100%; min-height: 0; object-fit: cover; width: 100%; }
+.photos img:first-child { grid-column: span 2; }
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .photos { height: 420px; }
+}
+@media (max-width: 720px) {
+  .food { padding: 80px 0; }
+  .inner { padding: 0 22px; }
+  .photos { height: 340px; }
+}
+@media (max-width: 420px) {
+  .menus { grid-template-columns: minmax(0, 1fr); }
+}

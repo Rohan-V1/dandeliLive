@@ -1,14 +1,27 @@
+import Activities from "../../../components/Activities/ExperienceCarousel";
 import Navbar from "../../../components/Navbar/Navbar";
 import ResortHero from "../../../components/ResortHero/ResortHero";
+import StayAbout from "../../../components/StayAbout/StayAbout";
+import { stayDetails } from "../../../components/StayDetails/stayDetails";
+import StayFood from "../../../components/StayFood/StayFood";
+import StayGallery from "../../../components/StayGallery/StayGallery";
+import StayRooms from "../../../components/StayRooms/StayRooms";
 import { getStay } from "../../../components/Stays/stayData";
 import styles from "./budgetStay.module.css";
+
+const stay = getStay("budget");
 
 export default function BudgetStay() {
   return (
     <>
       <Navbar homeHref="/" />
       <main className={styles.page}>
-        <ResortHero stay={getStay("budget")} />
+        <ResortHero stay={stay} />
+        <StayAbout stay={stay} />
+        <StayRooms stay={stay} />
+        <StayGallery stayName={stay.name} categories={stayDetails[stay.slug].gallery} />
+        <Activities />
+        <StayFood />
       </main>
     </>
   );

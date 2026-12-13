@@ -1,0 +1,71 @@
+/* Same look as the Discover ("Welcome to Dandeli Live") section */
+.about {
+  align-items: center;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding: 110px 24px 100px;
+  scroll-margin-top: 76px;
+  text-align: center;
+}
+.eyebrow {
+  align-items: center;
+  color: #95764b;
+  display: flex;
+  font-size: 10px;
+  font-weight: 700;
+  gap: 16px;
+  letter-spacing: .22em;
+  margin: 0 0 25px;
+}
+.line { background: #95764b; display: block; height: 1px; opacity: .6; width: clamp(28px, 5vw, 56px); }
+.about h2 {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0;
+}
+.about h2 em { font-weight: 400; }
+.text { color: #58645b; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.85; margin: 32px auto 0; max-width: 760px; }
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+}
+.highlights li {
+  border: 1px solid rgb(149 118 75 / 40%);
+  border-radius: 999px;
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  padding: 9px 16px;
+  text-transform: uppercase;
+}
+
+.facts {
+  border-top: 1px solid rgb(149 118 75 / 25%);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 54px 0 0;
+  max-width: 820px;
+  padding-top: 34px;
+  width: 100%;
+}
+.facts dt { color: #95764b; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin-bottom: 10px; }
+.facts dd { color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: 24px; letter-spacing: -.03em; margin: 0; }
+.facts dd span { color: #58645b; display: block; font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0; margin-top: 6px; }
+
+@media (max-width: 640px) {
+  .about { padding: 80px 22px 76px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+}

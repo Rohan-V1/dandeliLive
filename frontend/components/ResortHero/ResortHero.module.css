@@ -89,7 +89,7 @@
 }
 
 @media (max-width: 700px) {
-  .hero { max-height: none; }
+  .hero { max-height: 920px; }
   .shade {
     background:
       linear-gradient(90deg, rgb(8 20 17 / 70%) 0%, rgb(8 20 17 / 40%) 100%),
