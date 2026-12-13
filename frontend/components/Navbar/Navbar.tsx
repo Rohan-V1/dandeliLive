@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import SideMenu from "../SideMenu/SideMenu";
 import styles from "./Navbar.module.css";
@@ -31,14 +32,14 @@ export default function Navbar({ homeHref = "" }: { homeHref?: string }) {
           <span>MENU</span>
         </button>
 
-        <a className={styles.wordmark} href={`${homeHref}#hero`} aria-label="Dandeli Live home">
+        <Link className={styles.wordmark} href={`${homeHref}#hero`} aria-label="Dandeli Live home">
           <span className={styles.wordmarkName}>Dandeli <span>Live</span></span>
           <span className={styles.wordmarkPlace}>KARNATAKA · INDIA</span>
-        </a>
+        </Link>
 
         <nav className={styles.links} aria-label="Main navigation">
-          <a href={`${homeHref}#discover`}>EXPERIENCES</a>
-          <a className={styles.inquireLink} href={`${homeHref}#availability`}>PLAN YOUR STAY <span aria-hidden="true">↗</span></a>
+          <Link href={`${homeHref}#discover`}>EXPERIENCES</Link>
+          <Link className={styles.inquireLink} href={`${homeHref}#availability`}>PLAN YOUR STAY <span aria-hidden="true">↗</span></Link>
         </nav>
       </header>
 

@@ -65,9 +65,9 @@ export default function SideMenu({ open, onClose, homeHref = "" }: Props) {
           <ul className={styles.sections}>
             {sections.map((section) => (
               <li key={section.id}>
-                <a href={`${homeHref}#${section.id}`} onClick={onClose}>
+                <Link href={`${homeHref}#${section.id}`} onClick={onClose}>
                   {section.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

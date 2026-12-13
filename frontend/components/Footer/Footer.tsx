@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { places } from "../NearbyPlaces/places";
 import styles from "./Footer.module.css";
 
@@ -13,15 +14,15 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.top}>
-        <a className={styles.wordmark} href="#hero" aria-label="Back to top">
+        <Link className={styles.wordmark} href="#hero" aria-label="Back to top">
           <span className={styles.wordmarkName}>Dandeli <span>Live</span></span>
           <span className={styles.wordmarkPlace}>KARNATAKA · INDIA</span>
-        </a>
+        </Link>
 
         <nav className={styles.links} aria-label="Footer navigation">
-          <a href="#experiences">EXPERIENCES</a>
-          <a href="#nearby-places">NEARBY PLACES</a>
-          <a href="#availability">PLAN YOUR STAY</a>
+          <Link href="#experiences">EXPERIENCES</Link>
+          <Link href="#nearby-places">NEARBY PLACES</Link>
+          <Link href="#availability">PLAN YOUR STAY</Link>
         </nav>
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import styles from "./Discover.module.css";
 
@@ -105,10 +106,10 @@ export default function Discover() {
       <p className={styles.description}>
         Escape the ordinary and dive into the untamed beauty of Dandeli. From thrilling river rafting and lush jungle trails to hidden waterfalls and serene riverside resorts, discover a destination where nature sets the vibe and every moment becomes an adventure. Find the perfect stay, explore breathtaking places, and experience Dandeli like never before.
       </p>
-      <a className={styles.planButton} href="#availability" aria-label="Scroll to check stay availability">
+      <Link className={styles.planButton} href="#availability" aria-label="Scroll to check stay availability">
         <span>PLAN YOUR STAY</span>
         <span className={styles.arrow} aria-hidden="true">→</span>
-      </a>
+      </Link>
     </section>
   );
 }
