@@ -34,7 +34,7 @@ export default function Discover() {
     let currentMovement = 0;
     let targetMovement = 0;
     const animateParallax = () => {
-      currentMovement += (targetMovement - currentMovement) * 0.07;
+      currentMovement += (targetMovement - currentMovement) * 0.16;
       if (Math.abs(targetMovement - currentMovement) < 0.12) {
         currentMovement = targetMovement;
       }
@@ -70,7 +70,7 @@ export default function Discover() {
         revealItems.forEach((element, index) => {
           const timer = setTimeout(() => {
             element.classList.add(styles.revealItemVisible);
-          }, index * 420);
+          }, index * 240);
           revealTimers.push(timer);
         });
       },
