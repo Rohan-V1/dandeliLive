@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import styles from "./Navbar.module.css";
 
-export default function Navbar() {
+// On pages other than the homepage, pass homeHref="/" so the section links lead back to the homepage.
+export default function Navbar({ homeHref = "" }: { homeHref?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -20,14 +21,14 @@ export default function Navbar() {
         <span>MENU</span>
       </button>
 
-      <a className={styles.wordmark} href="#hero" aria-label="Dandeli Live home">
+      <a className={styles.wordmark} href={`${homeHref}#hero`} aria-label="Dandeli Live home">
         <span className={styles.wordmarkName}>Dandeli <span>Live</span></span>
         <span className={styles.wordmarkPlace}>KARNATAKA · INDIA</span>
       </a>
 
       <nav className={styles.links} aria-label="Main navigation">
-        <a href="#discover">EXPERIENCES</a>
-        <a className={styles.inquireLink} href="#availability">PLAN YOUR STAY <span aria-hidden="true">↗</span></a>
+        <a href={`${homeHref}#discover`}>EXPERIENCES</a>
+        <a className={styles.inquireLink} href={`${homeHref}#availability`}>PLAN YOUR STAY <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
   );
