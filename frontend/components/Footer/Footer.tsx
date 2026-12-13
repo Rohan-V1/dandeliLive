@@ -10,19 +10,20 @@ const licenseUrl = (license: string) => {
 
 const credited = places.filter((place) => place.credit);
 
-export default function Footer() {
+// On pages other than the homepage, pass homeHref="/" so the links lead back to the homepage sections.
+export default function Footer({ homeHref = "" }: { homeHref?: string }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.top}>
-        <Link className={styles.wordmark} href="#hero" aria-label="Back to top">
+        <Link className={styles.wordmark} href={`${homeHref}#hero`} aria-label={homeHref ? "Dandeli Live home" : "Back to top"}>
           <span className={styles.wordmarkName}>Dandeli <span>Live</span></span>
           <span className={styles.wordmarkPlace}>KARNATAKA · INDIA</span>
         </Link>
 
         <nav className={styles.links} aria-label="Footer navigation">
-          <Link href="#experiences">EXPERIENCES</Link>
-          <Link href="#nearby-places">NEARBY PLACES</Link>
-          <Link href="#availability">PLAN YOUR STAY</Link>
+          <Link href={`${homeHref}#experiences`}>EXPERIENCES</Link>
+          <Link href={`${homeHref}#nearby-places`}>NEARBY PLACES</Link>
+          <Link href={`${homeHref}#availability`}>PLAN YOUR STAY</Link>
         </nav>
       </div>
 

@@ -1,4 +1,5 @@
 import Activities from "../../../components/Activities/ExperienceCarousel";
+import Footer from "../../../components/Footer/Footer";
 import Navbar from "../../../components/Navbar/Navbar";
 import ResortHero from "../../../components/ResortHero/ResortHero";
 import StayAbout from "../../../components/StayAbout/StayAbout";
@@ -23,6 +24,7 @@ export default function BudgetStay() {
         <Activities />
         <StayFood />
       </main>
+      <Footer homeHref="/" />
     </>
   );
 }
