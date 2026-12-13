@@ -1,0 +1,101 @@
+/* Hero for an individual resort page: photo background, text on the left (same type as the homepage hero) */
+.hero {
+  background: #233b31;
+  color: var(--white);
+  height: 100svh;
+  max-height: 900px;
+  min-height: 560px;
+  overflow: hidden;
+  position: relative;
+}
+.image {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 70% center; /* keep the resort (right side) in view on narrow screens */
+  position: absolute;
+  width: 100%;
+}
+/* darker on the left where the text sits, plus top/bottom shading like the homepage hero */
+.shade {
+  background:
+    linear-gradient(90deg, rgb(8 20 17 / 72%) 0%, rgb(8 20 17 / 45%) 38%, rgb(8 20 17 / 0%) 70%),
+    linear-gradient(180deg, rgb(8 20 17 / 30%) 0%, rgb(8 20 17 / 0%) 30%, rgb(5 14 12 / 0%) 70%, rgb(5 14 12 / 45%) 100%);
+  inset: 0;
+  position: absolute;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: center;
+  max-width: 760px;
+  padding: 0 clamp(24px, 6vw, 110px);
+  position: absolute;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 18%);
+}
+.back {
+  align-self: flex-start;
+  color: rgb(255 253 247 / 80%);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  margin-bottom: 34px;
+  transition: color 200ms ease;
+}
+.back:hover { color: var(--white); }
+.back:focus-visible { outline: 2px solid #c8b78d; outline-offset: 4px; }
+.eyebrow { color: #e0cfa3; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 22px; }
+.copy h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(46px, 6.4vw, 104px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 0;
+}
+.tagline {
+  color: rgb(255 253 247 / 90%);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 1.7vw, 25px);
+  letter-spacing: -.015em;
+  line-height: 1.4;
+  margin: 26px 0 0;
+}
+.tagline em { color: var(--white); }
+.price {
+  border-top: 1px solid rgb(255 253 247 / 30%);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  margin: 34px 0 0;
+  padding-top: 18px;
+  width: fit-content;
+}
+.price span { color: rgb(255 253 247 / 75%); font-weight: 400; margin-left: 4px; }
+
+.bottom {
+  bottom: clamp(22px, 4vh, 44px);
+  color: rgb(255 253 247 / 80%);
+  display: flex;
+  font-size: 9px;
+  font-weight: 700;
+  justify-content: space-between;
+  left: clamp(24px, 6vw, 110px);
+  letter-spacing: .13em;
+  position: absolute;
+  right: clamp(24px, 4.2vw, 82px);
+}
+
+@media (max-width: 700px) {
+  .hero { max-height: none; }
+  .shade {
+    background:
+      linear-gradient(90deg, rgb(8 20 17 / 70%) 0%, rgb(8 20 17 / 40%) 100%),
+      linear-gradient(180deg, rgb(8 20 17 / 25%) 0%, rgb(5 14 12 / 0%) 40%, rgb(5 14 12 / 45%) 100%);
+  }
+  .tagline br { display: none; }
+  .tagline em::before { content: " "; }
+  .bottom span:first-child { display: none; }
+}

@@ -61,3 +61,9 @@ export const stays: Stay[] = [
 ];
 
 export const formatPrice = (value: number) => `₹${value.toLocaleString("en-IN")}`;
+
+export const getStay = (slug: string) => {
+  const stay = stays.find((item) => item.slug === slug);
+  if (!stay) throw new Error(`Unknown stay: ${slug}`);
+  return stay;
+};
