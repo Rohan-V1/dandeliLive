@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import SideMenu from "../SideMenu/SideMenu";
 import styles from "./Navbar.module.css";
 
 // On pages other than the homepage, pass homeHref="/" so the section links lead back to the homepage.
 export default function Navbar({ homeHref = "" }: { homeHref?: string }) {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
     const updateNavbar = () => setScrolled(window.scrollY > 48);
@@ -15,21 +18,31 @@ export default function Navbar({ homeHref = "" }: { homeHref?: string }) {
   }, []);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
-      <button className={styles.menuButton} type="button" aria-label="Menu">
-        <span className={styles.menuLines} aria-hidden="true"><i /><i /></span>
-        <span>MENU</span>
-      </button>
+    <>
+      <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+        <button
+          className={styles.menuButton}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen(true)}
+        >
+          <span className={styles.menuLines} aria-hidden="true"><i /><i /></span>
+          <span>MENU</span>
+        </button>
 
-      <a className={styles.wordmark} href={`${homeHref}#hero`} aria-label="Dandeli Live home">
-        <span className={styles.wordmarkName}>Dandeli <span>Live</span></span>
-        <span className={styles.wordmarkPlace}>KARNATAKA · INDIA</span>
-      </a>
+        <a className={styles.wordmark} href={`${homeHref}#hero`} aria-label="Dandeli Live home">
+          <span className={styles.wordmarkName}>Dandeli <span>Live</span></span>
+          <span className={styles.wordmarkPlace}>KARNATAKA · INDIA</span>
+        </a>
 
-      <nav className={styles.links} aria-label="Main navigation">
-        <a href={`${homeHref}#discover`}>EXPERIENCES</a>
-        <a className={styles.inquireLink} href={`${homeHref}#availability`}>PLAN YOUR STAY <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+        <nav className={styles.links} aria-label="Main navigation">
+          <a href={`${homeHref}#discover`}>EXPERIENCES</a>
+          <a className={styles.inquireLink} href={`${homeHref}#availability`}>PLAN YOUR STAY <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <SideMenu open={menuOpen} onClose={closeMenu} homeHref={homeHref} />
+    </>
   );
 }
