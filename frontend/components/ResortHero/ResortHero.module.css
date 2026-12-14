@@ -88,6 +88,8 @@
   right: max(clamp(22px, 4.2vw, 82px), 96px); /* clear of the floating WhatsApp button */
 }
 
+.end { bottom: 0; height: 1px; left: 0; position: absolute; width: 1px; }
+
 @media (max-width: 700px) {
   .hero { max-height: 920px; }
   .shade {

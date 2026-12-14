@@ -6,8 +6,21 @@
   flex-direction: column;
   gap: 12px;
   position: fixed;
+  opacity: 0;
+  pointer-events: none;
   right: max(20px, env(safe-area-inset-right));
+  transform: translateY(16px);
+  transition: opacity 300ms ease, transform 300ms ease, visibility 0s 300ms;
+  visibility: hidden;
   z-index: 40;
+}
+/* shown once the hero has been scrolled through */
+.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+  visibility: visible;
 }
 .button { display: block; position: relative; }
 .circle {
@@ -57,5 +70,5 @@
   .label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .circle, .label { transition: none; }
+  .stack, .visible, .circle, .label { transition: none; }
 }

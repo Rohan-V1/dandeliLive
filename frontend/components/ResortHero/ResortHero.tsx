@@ -51,6 +51,9 @@ export default function ResortHero({ stay }: { stay: Stay }) {
         <span>15°15&apos; N&nbsp; 74°37&apos; E</span>
         <span>THE WESTERN GHATS</span>
       </div>
+
+      {/* marks the end of the hero; the floating contact buttons appear once this scrolls past */}
+      <div className={styles.end} id="hero-end" aria-hidden="true" />
     </section>
   );
 }
