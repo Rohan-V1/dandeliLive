@@ -1,86 +1,122 @@
+/* "Check stay availability": intro + contact options on the left, enquiry form on the right */
 .availability {
-  align-items: center;
   background: #20372e;
-  display: grid;
-  gap: clamp(48px, 9vw, 140px);
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 455px);
-  justify-content: center;
-  min-height: 100svh;
-  padding: 110px max(7vw, 28px);
+  color: var(--paper);
+  padding: 120px max(5vw, 24px);
   scroll-margin-top: 76px;
 }
-.intro { justify-self: end; max-width: 490px; }
+.inner {
+  align-items: center;
+  display: grid;
+  gap: clamp(48px, 7vw, 110px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+/* Left: heading, text and contact options */
 .eyebrow { color: #c8b78d; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 24px; }
 .intro h2 {
-  color: var(--paper);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(48px, 6vw, 82px);
+  font-size: clamp(48px, 5.6vw, 78px);
   font-weight: 400;
-  letter-spacing: -.065em;
-  line-height: .92;
+  letter-spacing: -.06em;
+  line-height: .95;
   margin: 0;
 }
-.intro > p:last-child { color: rgb(245 241 229 / 72%); font-size: 16px; line-height: 1.8; margin: 27px 0 0; max-width: 350px; }
-.bookingCard { background: #f8f7f0; border: 1px solid rgb(255 255 255 / 50%); border-radius: 8px; box-shadow: 0 22px 60px rgb(0 0 0 / 18%); overflow: hidden; width: 100%; }
-.bookingCard > h2 { background: #365442; color: #f8f7f0; font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 400; letter-spacing: -.02em; margin: 0; padding: 20px 16px; text-align: center; }
-.formFields { display: grid; gap: 10px; padding: 26px 40px 38px; }
-.formFields label { color: #34443a; font-size: 14px; margin: 6px 0 -4px; }
-.visuallyHidden { clip: rect(0, 0, 0, 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
-.formFields input { background: #fffefa; border: 1px solid #d9ded6; border-radius: 3px; color: #28362d; font: inherit; font-size: 14px; height: 48px; min-width: 0; padding: 0 12px; width: 100%; }
-.formFields input::placeholder { color: #8b938b; opacity: 1; }
-.formFields input:focus { border-color: #54735c; outline: 2px solid rgb(35 59 49 / 12%); outline-offset: 1px; }
-.formFields input[name="name"], .formFields input[name="city"] { border-color: transparent; border-bottom-color: #d9ded6; }
-.inquiryButton { background: #365442; border: 0; border-radius: 5px; color: #fff; cursor: pointer; font-size: 14px; font-weight: 700; height: 49px; margin-top: 8px; transition: background-color 180ms ease; }
-.inquiryButton:hover { background: #263f31; }
-.inquiryButton:focus-visible { outline: 3px solid #bcaa7d; outline-offset: 4px; }
+.intro h2 em { font-weight: 400; }
+.lead { color: rgb(245 241 229 / 72%); font-size: 16px; line-height: 1.8; margin: 26px 0 0; max-width: 400px; }
 
-@media (max-width: 800px) {
-  .availability { gap: 38px; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 90px 24px; }
-  .intro { justify-self: center; max-width: 455px; text-align: center; }
-  .intro > p:last-child { margin-inline: auto; }
-}
-
-@media (max-width: 520px) {
-  .availability { padding: 76px 16px; }
-  .intro h2 { font-size: 54px; }
-  .bookingCard > h2 { font-size: 18px; padding: 17px 12px; }
-  .formFields { gap: 9px; padding: 20px 24px 28px; }
-}
-
-/* WhatsApp enquiry + call button */
-.whatsappButton {
+.talk { border-top: 1px solid rgb(245 241 229 / 14%); display: grid; gap: 14px; margin-top: 40px; max-width: 400px; padding-top: 28px; }
+.talkTitle { color: #c8b78d; font-size: 10px; font-weight: 700; letter-spacing: .22em; margin: 0 0 4px; }
+.talkLink { align-items: center; display: flex; gap: 14px; width: fit-content; }
+.talkLink strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.talkLink span:last-child { color: rgb(245 241 229 / 70%); font-size: 13px; }
+.talkLink strong { color: var(--paper); }
+.talkIcon {
   align-items: center;
-  display: inline-flex;
-  gap: 10px;
-  justify-content: center;
-}
-.icon { fill: currentColor; flex: none; height: 18px; width: 18px; }
-.hint { color: #6b766d; font-size: 12px; margin: 2px 0 0; text-align: center; }
-
-.divider {
-  align-items: center;
-  color: #8b938b;
+  border: 1px solid rgb(245 241 229 / 30%);
+  border-radius: 50%;
   display: flex;
-  font-size: 12px;
-  gap: 12px;
-  margin: 6px 0;
-  text-transform: uppercase;
-}
-.divider::before, .divider::after { background: #d9ded6; content: ""; flex: 1; height: 1px; }
-
-.callButton {
-  align-items: center;
-  border: 1px solid #365442;
-  border-radius: 5px;
-  color: #365442;
-  display: inline-flex;
-  font-size: 14px;
-  font-weight: 700;
-  gap: 10px;
-  height: 49px;
+  flex: none;
+  height: 44px;
   justify-content: center;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease;
+  width: 44px;
 }
-.callButton span { font-weight: 400; opacity: .8; }
-.callButton:hover { background: #365442; color: #fff; }
-.callButton:focus-visible { outline: 3px solid #bcaa7d; outline-offset: 4px; }
+.talkIconWhatsapp { color: #25d366; }
+.talkLink:hover .talkIcon { background: rgb(245 241 229 / 8%); border-color: #c8b78d; }
+.talkLink:focus-visible { outline: 2px solid #c8b78d; outline-offset: 4px; }
+.icon { flex: none; height: 20px; width: 20px; }
+
+/* Right: form card */
+.card {
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 22%);
+  color: var(--forest);
+  padding: clamp(26px, 3vw, 38px);
+}
+.card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -.03em;
+  margin: 0;
+}
+.cardNote { color: #58645b; font-size: 16px; margin: 8px 0 28px; }
+
+.fields { display: grid; gap: 20px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field label { color: #34443a; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.field label span { color: #7a857c; font-weight: 400; }
+.field input {
+  background: #fff;
+  border: 1px solid #d9ded6;
+  border-radius: 8px;
+  color: #28362d;
+  font: inherit;
+  font-size: 17px;
+  height: 54px;
+  min-width: 0;
+  padding: 0 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  width: 100%;
+}
+.field input::placeholder { color: #9aa39b; opacity: 1; }
+.field input:focus { border-color: #54735c; box-shadow: 0 0 0 3px rgb(35 59 49 / 12%); outline: none; }
+
+.submit {
+  align-items: center;
+  background: #365442;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-size: 17px;
+  font-weight: 700;
+  gap: 12px;
+  height: 60px;
+  justify-content: center;
+  letter-spacing: .02em;
+  margin-top: 30px;
+  transition: background-color 180ms ease, transform 180ms ease;
+  width: 100%;
+}
+.submit:hover { background: #263f31; transform: translateY(-1px); }
+.submit:focus-visible { outline: 3px solid #bcaa7d; outline-offset: 4px; }
+.hint { color: #7a857c; font-size: 14px; margin: 14px 0 0; text-align: center; }
+
+@media (max-width: 900px) {
+  .availability { padding: 90px 24px; }
+  .inner { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+}
+@media (max-width: 480px) {
+  .availability { padding: 76px 16px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .card h3 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submit, .talkIcon, .field input { transition: none; }
+}

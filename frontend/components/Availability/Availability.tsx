@@ -52,48 +52,64 @@ export default function Availability() {
 
   return (
     <section className={styles.availability} id="availability" aria-labelledby="availability-title">
-      <div className={styles.intro}>
-        <p className={styles.eyebrow}>MAKE IT YOURS</p>
-        <h2>Stay close<br />to the wild.</h2>
-        <p>Tell us when you’d like to visit and who’s coming along.</p>
-      </div>
+      <div className={styles.inner}>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>MAKE IT YOURS</p>
+          <h2>Stay close<br /><em>to the wild.</em></h2>
+          <p className={styles.lead}>Tell us when you’d like to visit and who’s coming along. We’ll get back to you with availability and rates.</p>
 
-      <form className={styles.bookingCard} onSubmit={sendOnWhatsApp}>
-        <h2 id="availability-title">Check Stay Availability</h2>
-        {/* suppressHydrationWarning: form-filler browser extensions add attributes (e.g. fdprocessedid) to these fields */}
-        <div className={styles.formFields}>
-          <label className={styles.visuallyHidden} htmlFor="guest-name">Your name</label>
-          <input suppressHydrationWarning id="guest-name" name="name" placeholder="Enter your name" autoComplete="name" required />
+          <div className={styles.talk}>
+            <p className={styles.talkTitle}>PREFER TO TALK?</p>
+            <a className={styles.talkLink} href={`tel:${contact.phone}`}>
+              <span className={styles.talkIcon}><PhoneIcon className={styles.icon} /></span>
+              <span><strong>Call us</strong>{contact.phoneDisplay}</span>
+            </a>
+            <a className={styles.talkLink} href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <span className={`${styles.talkIcon} ${styles.talkIconWhatsapp}`}><WhatsAppIcon className={styles.icon} /></span>
+              <span><strong>WhatsApp</strong>Chat with us directly</span>
+            </a>
+          </div>
+        </div>
 
-          <label className={styles.visuallyHidden} htmlFor="guest-city">Your city</label>
-          <input suppressHydrationWarning id="guest-city" name="city" placeholder="Enter your city" autoComplete="address-level2" required />
+        <form className={styles.card} onSubmit={sendOnWhatsApp}>
+          <h3 id="availability-title">Check stay availability</h3>
+          <p className={styles.cardNote}>Fill this in and we’ll continue on WhatsApp.</p>
 
-          <label htmlFor="check-in">Check In Date</label>
-          <input suppressHydrationWarning id="check-in" name="checkIn" type="date" required ref={checkInRef} onChange={keepCheckOutAfterCheckIn} />
+          {/* suppressHydrationWarning: form-filler browser extensions add attributes (e.g. fdprocessedid) to these fields */}
+          <div className={styles.fields}>
+            <div className={styles.field}>
+              <label htmlFor="guest-name">Your name</label>
+              <input suppressHydrationWarning id="guest-name" name="name" placeholder="Full name" autoComplete="name" required />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="guest-city">City</label>
+              <input suppressHydrationWarning id="guest-city" name="city" placeholder="Your city" autoComplete="address-level2" required />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="check-in">Check in</label>
+              <input suppressHydrationWarning id="check-in" name="checkIn" type="date" required ref={checkInRef} onChange={keepCheckOutAfterCheckIn} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="check-out">Check out</label>
+              <input suppressHydrationWarning id="check-out" name="checkOut" type="date" required ref={checkOutRef} onChange={keepCheckOutAfterCheckIn} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="adults">Adults</label>
+              <input suppressHydrationWarning id="adults" name="adults" type="number" min="1" placeholder="0" required />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="kids">Kids <span>(below 11)</span></label>
+              <input suppressHydrationWarning id="kids" name="kids" type="number" min="0" placeholder="0" />
+            </div>
+          </div>
 
-          <label htmlFor="check-out">Check Out Date</label>
-          <input suppressHydrationWarning id="check-out" name="checkOut" type="date" required ref={checkOutRef} onChange={keepCheckOutAfterCheckIn} />
-
-          <label htmlFor="adults">Number of Adults</label>
-          <input suppressHydrationWarning id="adults" name="adults" type="number" min="1" placeholder="Enter number of adults" required />
-
-          <label htmlFor="kids">Number of Kids (Below 11Y)</label>
-          <input suppressHydrationWarning id="kids" name="kids" type="number" min="0" placeholder="Enter number of kids" />
-
-          <button suppressHydrationWarning type="submit" className={`${styles.inquiryButton} ${styles.whatsappButton}`}>
+          <button suppressHydrationWarning type="submit" className={styles.submit}>
             <WhatsAppIcon className={styles.icon} />
             Send enquiry on WhatsApp
           </button>
           <p className={styles.hint}>Opens WhatsApp with your details filled in. Just press send.</p>
-
-          <div className={styles.divider} aria-hidden="true"><span>or</span></div>
-
-          <a className={styles.callButton} href={`tel:${contact.phone}`}>
-            <PhoneIcon className={styles.icon} />
-            Call us <span>{contact.phoneDisplay}</span>
-          </a>
-        </div>
-      </form>
+        </form>
+      </div>
     </section>
   );
 }
