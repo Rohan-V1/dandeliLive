@@ -22,6 +22,7 @@ export default function Navbar({ homeHref = "" }: { homeHref?: string }) {
     <>
       <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
         <button
+          suppressHydrationWarning
           className={styles.menuButton}
           type="button"
           aria-expanded={menuOpen}

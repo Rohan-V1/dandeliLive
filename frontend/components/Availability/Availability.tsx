@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type FormEvent } from "react";
 import styles from "./Availability.module.css";
+import { PhoneIcon, WhatsAppIcon } from "../ContactIcons/ContactIcons";
 import { contact } from "./contact";
 
 const formatDate = (value: string) =>
@@ -59,29 +60,28 @@ export default function Availability() {
 
       <form className={styles.bookingCard} onSubmit={sendOnWhatsApp}>
         <h2 id="availability-title">Check Stay Availability</h2>
+        {/* suppressHydrationWarning: form-filler browser extensions add attributes (e.g. fdprocessedid) to these fields */}
         <div className={styles.formFields}>
           <label className={styles.visuallyHidden} htmlFor="guest-name">Your name</label>
-          <input id="guest-name" name="name" placeholder="Enter your name" autoComplete="name" required />
+          <input suppressHydrationWarning id="guest-name" name="name" placeholder="Enter your name" autoComplete="name" required />
 
           <label className={styles.visuallyHidden} htmlFor="guest-city">Your city</label>
-          <input id="guest-city" name="city" placeholder="Enter your city" autoComplete="address-level2" required />
+          <input suppressHydrationWarning id="guest-city" name="city" placeholder="Enter your city" autoComplete="address-level2" required />
 
           <label htmlFor="check-in">Check In Date</label>
-          <input id="check-in" name="checkIn" type="date" required ref={checkInRef} onChange={keepCheckOutAfterCheckIn} />
+          <input suppressHydrationWarning id="check-in" name="checkIn" type="date" required ref={checkInRef} onChange={keepCheckOutAfterCheckIn} />
 
           <label htmlFor="check-out">Check Out Date</label>
-          <input id="check-out" name="checkOut" type="date" required ref={checkOutRef} onChange={keepCheckOutAfterCheckIn} />
+          <input suppressHydrationWarning id="check-out" name="checkOut" type="date" required ref={checkOutRef} onChange={keepCheckOutAfterCheckIn} />
 
           <label htmlFor="adults">Number of Adults</label>
-          <input id="adults" name="adults" type="number" min="1" placeholder="Enter number of adults" required />
+          <input suppressHydrationWarning id="adults" name="adults" type="number" min="1" placeholder="Enter number of adults" required />
 
           <label htmlFor="kids">Number of Kids (Below 11Y)</label>
-          <input id="kids" name="kids" type="number" min="0" placeholder="Enter number of kids" />
+          <input suppressHydrationWarning id="kids" name="kids" type="number" min="0" placeholder="Enter number of kids" />
 
-          <button type="submit" className={`${styles.inquiryButton} ${styles.whatsappButton}`}>
-            <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.6.7.7-2.5-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.2 5 4.3 2.5.9 3 .7 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4l-.5-.3-1.7-.8c-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.6.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4H9Z" />
-            </svg>
+          <button suppressHydrationWarning type="submit" className={`${styles.inquiryButton} ${styles.whatsappButton}`}>
+            <WhatsAppIcon className={styles.icon} />
             Send enquiry on WhatsApp
           </button>
           <p className={styles.hint}>Opens WhatsApp with your details filled in. Just press send.</p>
@@ -89,9 +89,7 @@ export default function Availability() {
           <div className={styles.divider} aria-hidden="true"><span>or</span></div>
 
           <a className={styles.callButton} href={`tel:${contact.phone}`}>
-            <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" />
-            </svg>
+            <PhoneIcon className={styles.icon} />
             Call us <span>{contact.phoneDisplay}</span>
           </a>
         </div>

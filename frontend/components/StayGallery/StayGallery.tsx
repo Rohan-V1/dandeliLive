@@ -19,6 +19,7 @@ export default function StayGallery({ stayName, categories }: { stayName: string
         <div className={styles.tabs} role="tablist" aria-label="Photo categories">
           {categories.map((category) => (
             <button
+              suppressHydrationWarning
               key={category.id}
               type="button"
               role="tab"

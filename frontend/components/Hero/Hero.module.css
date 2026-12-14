@@ -34,7 +34,7 @@
   .hero-copy__story { font-size: clamp(43px, 12vw, 76px); line-height: 1.02; width: 95vw; }
   .hero__bottom { bottom: 25px; grid-template-columns: 1fr auto; left: 22px; right: 22px; }
   .hero__coordinates { display: none; }
-  .hero__edition { align-self: end; font-size: 8px; }
+  .hero__edition { align-self: end; font-size: 8px; padding-right: 62px; /* clear of the floating WhatsApp button */ }
   .scroll-cue { justify-self: start; }
   .scroll-cue i { height: 38px; }
 }

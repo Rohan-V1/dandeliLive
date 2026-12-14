@@ -85,7 +85,7 @@
   left: clamp(22px, 4.2vw, 82px);
   letter-spacing: .13em;
   position: absolute;
-  right: clamp(22px, 4.2vw, 82px);
+  right: max(clamp(22px, 4.2vw, 82px), 96px); /* clear of the floating WhatsApp button */
 }
 
 @media (max-width: 700px) {
@@ -97,5 +97,6 @@
   }
   .tagline br { display: none; }
   .tagline em::before { content: " "; }
+  .bottom { right: 86px; }
   .bottom span:first-child { display: none; }
 }

@@ -53,7 +53,7 @@ export default function SideMenu({ open, onClose, homeHref = "" }: Props) {
         aria-label="Site menu"
       >
         <div className={styles.top}>
-          <button ref={closeRef} className={styles.close} type="button" onClick={onClose}>
+          <button suppressHydrationWarning ref={closeRef} className={styles.close} type="button" onClick={onClose}>
             <span className={styles.closeIcon} aria-hidden="true"><i /><i /></span>
             CLOSE
           </button>

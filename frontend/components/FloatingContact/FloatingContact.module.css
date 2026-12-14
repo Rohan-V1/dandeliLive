@@ -1,0 +1,61 @@
+/* Floating call + WhatsApp buttons (bottom-right). Below the side menu (z-index 50) so the menu covers them. */
+.stack {
+  align-items: flex-end;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 40;
+}
+.button { display: block; position: relative; }
+.circle {
+  align-items: center;
+  border-radius: 50%;
+  box-shadow: 0 10px 26px rgb(8 20 17 / 28%);
+  color: #fff;
+  display: flex;
+  height: 58px;
+  justify-content: center;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  width: 58px;
+}
+.whatsapp { background: #25d366; }
+.call { background: var(--forest); border: 2px solid rgb(245 241 229 / 85%); } /* light ring so it shows on dark sections too */
+.icon { height: 28px; width: 28px; }
+.call .icon { height: 25px; width: 25px; }
+
+/* "Call us" / "Chat with us" label slides out on hover (desktop); positioned outside the button so it never blocks clicks */
+.label {
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgb(8 20 17 / 18%);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  opacity: 0;
+  padding: 9px 14px;
+  pointer-events: none;
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translate(8px, -50%);
+  transition: opacity 220ms ease, transform 220ms ease;
+  white-space: nowrap;
+}
+.button:hover .circle, .button:focus-visible .circle { box-shadow: 0 14px 32px rgb(8 20 17 / 34%); transform: translateY(-2px) scale(1.04); }
+.button:hover .label, .button:focus-visible .label { opacity: 1; transform: translate(0, -50%); }
+.button:focus-visible { outline: none; }
+.button:focus-visible .circle { outline: 3px solid #95764b; outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .circle { height: 52px; width: 52px; }
+  .icon { height: 25px; width: 25px; }
+  .call .icon { height: 22px; width: 22px; }
+  .label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circle, .label { transition: none; }
+}
