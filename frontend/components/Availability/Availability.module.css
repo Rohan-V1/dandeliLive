@@ -46,3 +46,41 @@
   .bookingCard > h2 { font-size: 18px; padding: 17px 12px; }
   .formFields { gap: 9px; padding: 20px 24px 28px; }
 }
+
+/* WhatsApp enquiry + call button */
+.whatsappButton {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+  justify-content: center;
+}
+.icon { fill: currentColor; flex: none; height: 18px; width: 18px; }
+.hint { color: #6b766d; font-size: 12px; margin: 2px 0 0; text-align: center; }
+
+.divider {
+  align-items: center;
+  color: #8b938b;
+  display: flex;
+  font-size: 12px;
+  gap: 12px;
+  margin: 6px 0;
+  text-transform: uppercase;
+}
+.divider::before, .divider::after { background: #d9ded6; content: ""; flex: 1; height: 1px; }
+
+.callButton {
+  align-items: center;
+  border: 1px solid #365442;
+  border-radius: 5px;
+  color: #365442;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 10px;
+  height: 49px;
+  justify-content: center;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.callButton span { font-weight: 400; opacity: .8; }
+.callButton:hover { background: #365442; color: #fff; }
+.callButton:focus-visible { outline: 3px solid #bcaa7d; outline-offset: 4px; }
