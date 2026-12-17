@@ -5,6 +5,9 @@ import styles from "./Availability.module.css";
 import { PhoneIcon, WhatsAppIcon } from "../ContactIcons/ContactIcons";
 import { contact } from "./contact";
 
+// Budget options shown in the form (per head)
+const budgets = ["₹1,500 – ₹2,500", "₹2,500 – ₹4,000", "₹4,000 – ₹7,000"];
+
 const formatDate = (value: string) =>
   new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
@@ -45,6 +48,7 @@ export default function Availability() {
       `Check-out: ${formatDate(field("checkOut"))}`,
       `Adults: ${field("adults")}`,
       `Kids (below 11): ${kids}`,
+      `Budget: ${field("budget")} per head`,
     ].join("\n");
 
     window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
@@ -101,6 +105,17 @@ export default function Availability() {
               <label htmlFor="kids">Kids <span>(below 11)</span></label>
               <input suppressHydrationWarning id="kids" name="kids" type="number" min="0" placeholder="0" />
             </div>
+            <fieldset className={styles.budget}>
+              <legend>What budget are you looking for?</legend>
+              <div className={styles.budgetOptions}>
+                {budgets.map((budget, index) => (
+                  <label key={budget} className={styles.budgetOption}>
+                    <input suppressHydrationWarning type="radio" name="budget" value={budget} required={index === 0} />
+                    <span>{budget}<small>per head</small></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
           <button suppressHydrationWarning type="submit" className={styles.submit}>
