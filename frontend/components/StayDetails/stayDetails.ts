@@ -14,8 +14,8 @@ const images = (slug: string, category: string, count: number) =>
 
 const rooms = (slug: string) => ({
   group: `/assets/stays/${slug}/rooms/group.jpg`,
-  family: slug === "budget" ? "/assets/stays/budget/gallery/bedrooms-2.jpg" : `/assets/stays/${slug}/rooms/family.jpg`,
-  couples: slug === "budget" ? "/assets/stays/budget/rooms/family.jpg" : `/assets/stays/${slug}/rooms/couples.jpg`,
+  family: `/assets/stays/${slug}/rooms/family.jpg`,
+  couples: `/assets/stays/${slug}/rooms/couples.jpg`, // a room with one double bed
 });
 
 export const stayDetails: Record<string, StayDetails> = {
