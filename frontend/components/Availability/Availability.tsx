@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./Availability.module.css";
 import { PhoneIcon, WhatsAppIcon } from "../ContactIcons/ContactIcons";
 import { contact } from "./contact";
 
 // Budget options shown in the form (per head)
 const budgets = ["₹1,500 – ₹2,500", "₹2,500 – ₹4,000", "₹4,000 – ₹7,000"];
+
+// Most rooms a guest can ask for in one enquiry
+const MAX_ROOMS = 10;
 
 const formatDate = (value: string) =>
   new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -16,6 +19,8 @@ const formatDate = (value: string) =>
 export default function Availability() {
   const checkInRef = useRef<HTMLInputElement>(null);
   const checkOutRef = useRef<HTMLInputElement>(null);
+  const [rooms, setRooms] = useState(""); // number of rooms as typed; one "guests" box is shown per room
+  const roomCount = Math.min(Math.max(Number.parseInt(rooms, 10) || 0, 0), MAX_ROOMS);
 
   // Don't allow dates in the past (set after load so server and browser markup match).
   useEffect(() => {
@@ -48,6 +53,8 @@ export default function Availability() {
       `Check-out: ${formatDate(field("checkOut"))}`,
       `Adults: ${field("adults")}`,
       `Kids (below 11): ${kids}`,
+      `Rooms: ${roomCount}`,
+      ...Array.from({ length: roomCount }, (_, i) => `  Room ${i + 1}: ${field(`room-${i + 1}`)} guests`),
       `Budget: ${field("budget")} per head`,
     ].join("\n");
 
@@ -105,6 +112,40 @@ export default function Availability() {
               <label htmlFor="kids">Kids <span>(below 11)</span></label>
               <input suppressHydrationWarning id="kids" name="kids" type="number" min="0" placeholder="0" />
             </div>
+            <div className={`${styles.field} ${styles.fullWidth}`}>
+              <label htmlFor="rooms">Number of rooms</label>
+              <input
+                suppressHydrationWarning
+                id="rooms"
+                name="rooms"
+                type="number"
+                min="1"
+                max={MAX_ROOMS}
+                placeholder="0"
+                required
+                value={rooms}
+                onChange={(event) => setRooms(event.target.value)}
+              />
+            </div>
+
+            {roomCount > 0 && (
+              <fieldset className={styles.roomGuests}>
+                <legend>How many guests in each room?</legend>
+                <div className={styles.roomGrid}>
+                  {Array.from({ length: roomCount }, (_, i) => (
+                    <div key={i} className={styles.field}>
+                      <label htmlFor={`room-${i + 1}`}>Room {i + 1}</label>
+                      <input suppressHydrationWarning id={`room-${i + 1}`} name={`room-${i + 1}`} type="number" min="1" placeholder="Guests" required />
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            <p className={styles.priceNote}>
+              <strong>Good to know:</strong> prices are based on the number of rooms you book, so more rooms will cost more.
+            </p>
+
             <fieldset className={styles.budget}>
               <legend>What budget are you looking for?</legend>
               <div className={styles.budgetOptions}>
