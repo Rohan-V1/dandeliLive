@@ -12,10 +12,24 @@ export default function Stays() {
           <p className={styles.eyebrow}>WHERE TO STAY</p>
           <h2 id="stays-title">Choose<br /><em>your stay.</em></h2>
         </div>
-        <p className={styles.intro}>
-          Budget, Premium and Luxury properties, plus riverside rooms and deep jungle stays.
-          Packages from <strong>{formatPrice(lowest)}</strong> per person.
-        </p>
+        <div className={styles.intro}>
+          <p className={styles.introCopy}>
+            Budget, Premium and Luxury stays, with riverside rooms and deep jungle hideaways.
+          </p>
+          <div className={styles.packageDetails}>
+            <div className={styles.priceRow}>
+              <span className={styles.packageLabel}>Packages from</span>
+              <strong className={styles.packagePrice}>{formatPrice(lowest)}</strong>
+              <span className={styles.perPerson}>/ person</span>
+            </div>
+            <p className={styles.inclusionsLabel}>Included with your stay</p>
+            <ul className={styles.inclusions}>
+              <li><span aria-hidden="true">3</span> meals</li>
+              <li><span aria-hidden="true">3</span> water activities</li>
+              <li><span aria-hidden="true">+</span> indoor activities</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <ul className={styles.grid}>

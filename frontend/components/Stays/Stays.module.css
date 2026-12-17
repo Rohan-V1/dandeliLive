@@ -27,8 +27,23 @@
   margin: 0;
 }
 .header h2 em { font-weight: 400; }
-.intro { color: rgb(35 59 49 / 75%); font-size: 16px; line-height: 1.75; margin: 0; max-width: 400px; }
-.intro strong { color: var(--forest); }
+.intro {
+
+  color: rgb(35 59 49 / 75%);
+  max-width: 500px;
+  padding: 3px 0;
+  width: 100%;
+}
+.introCopy { font-size: 14px; line-height: 1.7; margin: 0; max-width: 420px; }
+.packageDetails { margin-top: 15px; }
+.priceRow { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0 9px; }
+.packageLabel { color: #95764b; font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.packagePrice { color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 2.4vw, 30px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+.perPerson { font-size: 12px; }
+.inclusionsLabel { color: #95764b; font-size: 9px; font-weight: 800; letter-spacing: .14em; margin: 14px 0 8px; text-transform: uppercase; }
+.inclusions { display: flex; flex-wrap: wrap; gap: 7px 17px; list-style: none; margin: 0; padding: 0; }
+.inclusions li { align-items: baseline; color: var(--forest); display: inline-flex; font-size: 12px; gap: 5px; }
+.inclusions li span { color: #95764b; font-size: 11px; font-weight: 800; }
 
 /* Grid of four photo cards */
 .grid {
