@@ -1,0 +1,64 @@
+/* Scrolling strip: deep forest band, serif "Plan your vacation", gold highlighted price */
+.strip {
+  background: #20372e;
+  border-bottom: 1px solid rgb(200 183 141 / 25%);
+  border-top: 1px solid rgb(200 183 141 / 25%);
+  color: var(--paper);
+  overflow: hidden;
+  padding: 14px 0;
+  position: relative;
+}
+/* soft fade at both edges */
+.strip::before, .strip::after {
+  content: "";
+  height: 100%;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 80px;
+  z-index: 1;
+}
+.strip::before { background: linear-gradient(90deg, #20372e, rgb(32 55 46 / 0%)); left: 0; }
+.strip::after { background: linear-gradient(270deg, #20372e, rgb(32 55 46 / 0%)); right: 0; }
+
+.track { display: flex; width: max-content; }
+.group { display: flex; flex: none; }
+.item { align-items: center; display: flex; gap: 28px; padding-right: 28px; }
+
+.plan {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-style: italic;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.price {
+  background: #c8b78d;
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px rgb(200 183 141 / 18%);
+  color: #182a21;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 800;
+  letter-spacing: .12em;
+  padding: 8px 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dot { color: #c8b78d; font-size: 12px; }
+
+.visuallyHidden { clip: rect(0, 0, 0, 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .track { animation: scroll 40s linear infinite; }
+  .strip:hover .track { animation-play-state: paused; }
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 700px) {
+  .strip { padding: 11px 0; }
+  .item { gap: 18px; padding-right: 18px; }
+  .strip::before, .strip::after { width: 36px; }
+}
