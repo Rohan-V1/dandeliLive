@@ -22,4 +22,4 @@ Found via Openverse (openverse.org) and Wikimedia Commons. Cropped to 4:5.
 | dandeli-wildlife-sanctuary.jpg | Malabar Pied Hornbill 06 | Drashokk | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Malabar_Pied_Hornbill_06.jpg |
 | anshi-national-park.jpg | Anshi National Park | Dinesh Valke | CC BY-SA 2.0 | https://www.flickr.com/photo.gne?id=8890831927 |
 
-No free photo of Ulavi Channabasaveshwara Temple exists on Wikimedia Commons or Openverse; that card has no image.
+ulavi-channabasaveshwara-temple.jpg was supplied by the site owner (source and licence not recorded here).
